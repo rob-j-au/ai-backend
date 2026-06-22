@@ -1,0 +1,55 @@
+import { IModel, IModelUpdate } from '../../src/models/imodel';
+
+export const mockModel: IModel = {
+  modelId: 'M-1234',
+  modelName: 'Meta/llama',
+  modelDescription: 'Test description',
+  modelPromoText: 'test promotion',
+  modelCardUrl: 'www.mockurl.com/llama',
+  piiFree: 'yes',
+  hapFree: 'no',
+  copyrightFree: 'not_verified',
+  biasFree: 'no',
+  modelOwnerOrg: 'ORG_1999',
+  modelVisibility: 'private',
+  governancePlatform: 'none',
+  status: 'published',
+  createdBy: 'USR-1234',
+  updatedBy: 'USR-1192',
+  deployHash: 'HASH string',
+  deployStatus: 'processed',
+  version: 1,
+};
+
+export const mockExternalModel: IModel = {
+  modelId: 'M-1223',
+  modelName: 'Meta/llama',
+  modelDescription: 'Test description',
+  modelPromoText: 'test promotion',
+  modelCardUrl: 'www.mockurl.com/llama',
+  piiFree: 'yes',
+  hapFree: 'no',
+  copyrightFree: 'not_verified',
+  biasFree: 'no',
+  modelOwnerOrg: 'ORG_1999',
+  modelVisibility: 'private',
+  governancePlatform: 'none',
+  status: 'published',
+  createdBy: 'USR-1234',
+  updatedBy: 'USR-1192',
+  deployHash: 'HASH string',
+  deployStatus: 'processed',
+  version: 2,
+};
+
+export const mockUpdateModel: IModelUpdate = {
+  modelName: 'test-model',
+  modelDescription: 'test model',
+  modelPromoText: 'the best test model',
+  modelCardUrl: '',
+  modelVisibility: 'private',
+  governancePlatform: 'none',
+  status: 'published',
+  version: 2,
+  updatedBy: '',
+};

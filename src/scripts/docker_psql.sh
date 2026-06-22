@@ -1,0 +1,2 @@
+#!/bin/bash
+PGPASSWORD=$PG_PASSWORD psql -U $PG_USERNAME --host $PG_HOST -d $PG_DATABASE

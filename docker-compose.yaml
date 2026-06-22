@@ -1,0 +1,38 @@
+services:
+  ai-backend:
+    build:
+      dockerfile: ./Dockerfile
+    env_file: .env
+    image: ai-backend
+    ports:
+      - '5010:5010'
+    volumes:
+      - .:/ai-backend
+  ai-backend-postgres:
+    image: postgres:16.3
+    environment:
+      POSTGRES_PASSWORD: postgres_dev_password
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - ai-backend-postgres:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+  ai-backend-postgres-adminer:
+    image: michalhosna/adminer
+    restart: always
+    environment:
+      ADMINER_DRIVER: pgsql
+      ADMINER_USERNAME: aibackend
+      ADMINER_PASSWORD: aibackend_password
+      ADMINER_AUTOLOGIN: 1
+      ADMINER_SERVER: ai-backend-postgres
+      ADMINER_DB: aibackend_dev
+      ADMINER_NAME: ai-backend-postgres-adminer
+    ports:
+      - '5433:8080'
+    depends_on:
+      - ai-backend-postgres
+
+volumes:
+  ai-backend-postgres:
