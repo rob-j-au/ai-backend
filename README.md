@@ -98,21 +98,3 @@ docker compose down
 docker compose down -v
 
 ```
-
-## Running Sequelize migrations to add/update/delete postgres tables
-
-```sh
-# Compile code to generate migration js files and pg_config.js file in dist folder
-npm run build
-
-# Run migrations that haven't run yet
-npm run db:migrate
-
-# Revert the most recent migration
-npm run db:migrate:undo
-
-# Undo all migrations
-npm run db:migrate:undo:all
-
-# Reference:https://sequelize.org/docs/v6/other-topics/migrations/
-```
